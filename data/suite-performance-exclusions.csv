@@ -1,0 +1,11 @@
+id,reason,statuses,diagnostic
+custom_derive-0.1.7,Scan failed or timed out,2/2/2,"dejadoc: workspace: `cargo metadata` exited with an error: error: failed to load manifest for workspace member `/home/luca/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/custom_derive-0.1.7/enum_derive`
+referenced by workspace at `/home/luca/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/custom_derive-0.1.7/Cargo.toml`
+
+Caused by:
+  failed to read `/home/luca/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/custom_derive-0.1.7/enum_derive/Cargo.toml`
+
+Caused by:
+  No such file or directory (os error 2)
+
+"
