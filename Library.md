@@ -42,7 +42,7 @@ if let Some(organization) = &report.organization {
 
 The examples use the `main` branch API.
 
-Most settings have a `Echoes` builder method. Pass dependency options together with `context_dependencies(DependencySearch { ... })`, which overrides only populated fields. `context_dependency_depth` sets depth alone, and `context_select` and `context_search` take a `ContextScope`. Unset settings fall back to `.echoes.toml` and then defaults. `run_organization` scans a GitHub organization or user instead of a workspace, and `repository_owner(".")` returns the owner the command line uses when `--organization` has no name.
+Most settings have an `Echoes` builder method. Pass dependency options together with `context_dependencies(DependencySearch { ... })`, which overrides only populated fields. `context_dependency_depth` sets depth alone, and `context_select` and `context_search` take a `ContextScope`. Unset settings fall back to `.echoes.toml` and then defaults. `run_organization` scans a GitHub organization or user instead of a workspace, and `repository_owner(".")` returns the owner the command line uses when `--organization` has no name.
 
 ## The report
 

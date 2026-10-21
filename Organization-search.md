@@ -33,4 +33,4 @@ Text output adds the repository and package counts to the summary line, then one
 | `file_packages` | The package indices owning each file with findings |
 | `coverage` | `complete` and the `failures` preventing it |
 
-A repository that cannot be listed, pinned, downloaded, extracted or discovered leaves coverage incomplete. Each failure prints as a `echoes: incomplete organization analysis` line, and the exit status is `2`, even with `--no-fail`.
+A repository that cannot be listed, pinned, downloaded, extracted or discovered leaves coverage incomplete. Each failure prints as an `echoes: incomplete organization analysis` line, and the exit status is `2`, even with `--no-fail`.
