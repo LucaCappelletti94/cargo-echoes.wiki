@@ -86,6 +86,7 @@ With a nonzero depth, the run restores the public dependency cache before scanni
 | `cwd` | repository root | Scan the workspace in this directory |
 | `annotations` | `true` | Emit workflow annotations |
 | `dry-run` | `false` | Write the review to the job summary instead of posting it |
+| `max-comments` | `50` | Inline comments posted per run, the rest are counted in the review body and listed in the run summary |
 | `install` | `true` | Install echoes, or use the `cargo echoes` already on the path |
 | `version` | latest | The echoes version to install |
 | `mode` | `review` | `review`, or `prepare` and `post` for forks |

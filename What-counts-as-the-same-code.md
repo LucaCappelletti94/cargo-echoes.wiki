@@ -46,12 +46,14 @@ For code that compiles, echoes also matches code that computes the same thing in
 
 | Rewrite | Example pair |
 | --- | --- |
-| Literal integer arithmetic | `(2u8 + 3u8) * 4u8` and `20u8` |
+| Literal integer arithmetic | `(2u8 + 3u8) * 4u8` and `20u8`, and untyped arithmetic beside a typed value while every value stays within `0..=127`, so `(x & 0xff) << (2 * 8)` and `(x & 0xff) << 16` for a `u32` `x` |
 | Bitwise algebra | `(a ^ 1u32) ^ b` and `b ^ (1u32 ^ a)` |
+| Branch choices | `(if p { a } else { 1u32 }) \| b` and `b \| (if p { a } else { 1u32 })`, an `if` choosing between two values of one integer or `bool` type joins the rewrites like any other value |
 | Repeated operands | `a \| a` and `a` for a `bool` |
-| Comparison direction | `a >= b` and `b <= a` |
+| Comparison direction | `a >= b` and `b <= a`, `a == b` and `b == a` |
+| Negated comparisons | `!(a < b)` and `b <= a` |
 | Boolean logic | `!(!!p && (q == true))` and `!p \|\| !q` |
-| Opposite branches | `if !q { 1u8 } else { 2u8 }` and `if q { 2u8 } else { 1u8 }` |
+| Opposite branches | `if !q { 1u8 } else { 2u8 }` and `if q { 2u8 } else { 1u8 }`, `if a >= b { 1u8 } else { 2u8 }` and `if a < b { 2u8 } else { 1u8 }` |
 | Temporaries and aliases | `let m = i & 15u32; let c = m; c ^ 3u32` and `(i & 15u32) ^ 3u32` |
 | Unused bindings | `let dead = 17u32;` removed |
 | Independent statements | `let a = low(x); let b = high(x);` in either order, when `low` and `high` are local helpers over primitives |

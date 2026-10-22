@@ -2,7 +2,7 @@ The `echoes` crate runs the same scan as the command line and returns the report
 
 ```toml
 [dependencies]
-echoes = { git = "https://github.com/LucaCappelletti94/cargo-echoes.git", branch = "main", default-features = false, features = ["std"] }
+echoes = { version = "0.8", default-features = false, features = ["std"] }
 ```
 
 The default `cli` feature only adds the `cargo echoes` binary. Library users need `std`, which reads the workspace through `cargo metadata` and loads `.echoes.toml`.
@@ -71,7 +71,7 @@ The comparison lives in [`syn-canon`](https://docs.rs/syn-canon), which works on
 ```toml
 [dependencies]
 syn = { version = "3", features = ["full"] }
-syn-canon = { git = "https://github.com/LucaCappelletti94/cargo-echoes.git", branch = "main" }
+syn-canon = "0.4"
 ```
 
 ```rust
