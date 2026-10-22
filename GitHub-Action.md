@@ -86,6 +86,8 @@ With a nonzero depth, the run restores the public dependency cache before scanni
 | `cwd` | repository root | Scan the workspace in this directory |
 | `annotations` | `true` | Emit workflow annotations |
 | `dry-run` | `false` | Write the review to the job summary instead of posting it |
+| `organizations` | empty | Scan these GitHub organizations or users instead of the workspace, one per line, gate only |
+| `repositories` | empty | Scan exactly these `OWNER/REPO` repositories instead of the workspace, one per line, gate only |
 | `max-comments` | `50` | Inline comments posted per run, the rest are counted in the review body and listed in the run summary |
 | `install` | `true` | Install echoes, or use the `cargo echoes` already on the path |
 | `version` | latest | The echoes version to install |
@@ -93,6 +95,8 @@ With a nonzero depth, the run restores the public dependency cache before scanni
 | `payload` | empty | Directory that `prepare` writes and `post` reads |
 
 The action installs a prebuilt binary on Linux, macOS and Windows runners and builds from source anywhere else. A `.echoes.toml` in the scanned workspace sets everything the inputs leave out, such as `scan-generated`. `threshold` and `min-tokens` always come from the inputs.
+
+`organizations` and `repositories` scan GitHub instead of the checked-out workspace, like [[Organization search]]. They read with the workflow token unless the job sets `GH_TOKEN`, which private repositories of other owners need, and they emit no annotations because the copies live in other repositories.
 
 ## Pull requests from forks
 

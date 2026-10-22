@@ -3,11 +3,15 @@
 ```bash
 cargo echoes --organization my-org --functions --context-blocks
 cargo echoes --organization --functions
+cargo echoes --organization my-org --organization other-org --functions
+cargo echoes --repository my-org/app --repository someone/lib --functions
 ```
 
 ## Repositories
 
-The scan lists every repository the `GH_TOKEN` or `GITHUB_TOKEN` credential can read, private ones included. A user account lists its private repositories only when the credential belongs to that user, and its public ones otherwise. Without a name the scan targets the owner of the current repository, read from `GITHUB_REPOSITORY_OWNER` or the `github.com` URL of the `origin` remote.
+The scan lists every repository the `GH_TOKEN` or `GITHUB_TOKEN` credential can read, private ones included. A user account lists its private repositories only when the credential belongs to that user, and its public ones otherwise. Without a name the scan targets the owner of the current repository, read from `GITHUB_REPOSITORY_OWNER` or the `github.com` URL of the `origin` remote. Repeating `--organization` joins several owners into one corpus.
+
+`--repository OWNER/REPO` scans exactly the named repositories instead, whoever owns them, and lists no owner. Repeat it once per repository. It cannot be combined with `--organization`. A malformed name or a repository the credential cannot read leaves coverage incomplete.
 
 Each repository is pinned to the full commit of its default branch and downloaded as a source archive. An empty repository is analyzed with no packages. Snapshots are cached per commit under `organization/` in the echoes cache directory, which `--context-cache-dir` moves.
 
@@ -27,7 +31,7 @@ Text output adds the repository and package counts to the summary line, then one
 
 | Field | Holds |
 | --- | --- |
-| `name` | The organization or user |
+| `name` | The organization or user, empty when the scanned repositories belong to several owners |
 | `repositories` | Each repository's `name` and pinned `commit`, absent when empty or unresolved |
 | `packages` | Each package's `repository` index, `name` and repository-relative `manifest` |
 | `file_packages` | The package indices owning each file with findings |
