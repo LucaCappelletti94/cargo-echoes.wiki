@@ -5,15 +5,16 @@ cargo echoes --organization my-org --functions --context-blocks
 cargo echoes --organization --functions
 cargo echoes --organization my-org --organization other-org --functions
 cargo echoes --repository my-org/app --repository someone/lib --functions
+cargo echoes --organization my-org --repository someone/lib --functions
 ```
 
 ## Repositories
 
 The scan lists every repository the `GH_TOKEN` or `GITHUB_TOKEN` credential can read, private ones included. A user account lists its private repositories only when the credential belongs to that user, and its public ones otherwise. Without a name the scan targets the owner of the current repository, read from `GITHUB_REPOSITORY_OWNER` or the `github.com` URL of the `origin` remote. Repeating `--organization` joins several owners into one corpus.
 
-`--repository OWNER/REPO` scans exactly the named repositories instead, whoever owns them, and lists no owner. Repeat it once per repository. It cannot be combined with `--organization`. A malformed name or a repository the credential cannot read leaves coverage incomplete.
+`--repository OWNER/REPO` scans a named repository, whoever owns it. Repeat it once per repository. Alone it lists no owner, and beside `--organization` it adds repositories from outside those owners, each repository scanned once. A malformed name or a repository the credential cannot read leaves coverage incomplete.
 
-Each repository is pinned to the full commit of its default branch and downloaded as a source archive. An empty repository is analyzed with no packages. Snapshots are cached per commit under `organization/` in the echoes cache directory, which `--context-cache-dir` moves.
+Each repository is pinned to the full commit of its default branch and downloaded as a source archive. An empty repository is analyzed with no packages. Snapshots are cached per commit under `organization/` in the echoes cache directory, which `--context-cache-dir` moves. `--exclude` globs match each repository's own paths, and an `owner/repo:` prefix limits one to that repository, as [[Configuration]] explains.
 
 ## Comparison
 

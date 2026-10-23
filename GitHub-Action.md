@@ -86,8 +86,9 @@ With a nonzero depth, the run restores the public dependency cache before scanni
 | `cwd` | repository root | Scan the workspace in this directory |
 | `annotations` | `true` | Emit workflow annotations |
 | `dry-run` | `false` | Write the review to the job summary instead of posting it |
-| `organizations` | empty | Scan these GitHub organizations or users instead of the workspace, one per line, gate only |
-| `repositories` | empty | Scan exactly these `OWNER/REPO` repositories instead of the workspace, one per line, gate only |
+| `exclude` | empty | Leave out files matching these gitignore-style globs, one per line, see [[Configuration]] |
+| `organizations` | empty | Scan every repository of these GitHub organizations or users instead of the workspace, one per line, gate only |
+| `repositories` | empty | Scan these `OWNER/REPO` repositories instead of the workspace, together with any organizations, one per line, gate only |
 | `max-comments` | `50` | Inline comments posted per run, the rest are counted in the review body and listed in the run summary |
 | `install` | `true` | Install echoes, or use the `cargo echoes` already on the path |
 | `version` | latest | The echoes version to install |
@@ -102,6 +103,6 @@ The action installs a prebuilt binary on Linux, macOS and Windows runners and bu
 
 A pull request from a fork runs with a read-only token, so the action cannot post a review from that job. It still writes the job summary and the annotations.
 
-To review forks too, split the work in two workflows. The first runs on the pull request with `mode: prepare` and uploads the rendered review as an artifact. The second runs on `workflow_run` with `mode: post`, downloads the artifact and posts it with a write token. Both workflows are in [`examples/workflows`](https://github.com/LucaCappelletti94/cargo-echoes/tree/main/examples/workflows).
+To review forks too, split the work in two workflows. The first runs on the pull request with `mode: prepare` and uploads the scan as an artifact. The second runs on `workflow_run` with `mode: post`, downloads the artifact and posts the review with a write token. Both workflows are in [`examples/workflows`](https://github.com/LucaCappelletti94/cargo-echoes/tree/main/examples/workflows).
 
-The posting workflow holds a write token while a stranger's pull request is in play, so it must never check out or run the pull request's code. It only reads the prepared payload, which carries the pull request number, the head commit and the rendered comments, including the neutral context and reuse entries. GitHub's [guide on `workflow_run`](https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/) explains the risk.
+The posting workflow holds a write token while a stranger's pull request is in play, so it must never check out or run the pull request's code. The pull request controls the first workflow, so the action treats the artifact as data. It reads only the head commit and head repository ids from the triggering run, posts only on the open pull request whose head matches both, rejects an artifact naming another one or holding a file over 128 MiB, and renders every comment itself with all report text escaped. GitHub's [guide on `workflow_run`](https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/) explains the risk.

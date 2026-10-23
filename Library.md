@@ -2,7 +2,7 @@ The `echoes` crate runs the same scan as the command line and returns the report
 
 ```toml
 [dependencies]
-echoes = { version = "0.8", default-features = false, features = ["std"] }
+echoes = { version = "0.9", default-features = false, features = ["std"] }
 ```
 
 The default `cli` feature only adds the `cargo echoes` binary. Library users need `std`, which reads the workspace through `cargo metadata` and loads `.echoes.toml`.
@@ -42,7 +42,7 @@ if let Some(organization) = &report.organization {
 
 The examples use the `main` branch API.
 
-Most settings have an `Echoes` builder method. Pass dependency options together with `context_dependencies(DependencySearch { ... })`, which overrides only populated fields. `context_dependency_depth` sets depth alone, and `context_select` and `context_search` take a `ContextScope`. Unset settings fall back to `.echoes.toml` and then defaults. `run_organization` scans a GitHub organization or user instead of a workspace, and `repository_owner(".")` returns the owner the command line uses when `--organization` has no name.
+Most settings have an `Echoes` builder method. Pass dependency options together with `context_dependencies(DependencySearch { ... })`, which overrides only populated fields. `context_dependency_depth` sets depth alone, and `context_select` and `context_search` take a `ContextScope`. Unset settings fall back to `.echoes.toml` and then defaults. `run_selected(&organizations, &repositories)` scans GitHub organizations or users together with named repositories instead of a workspace, either list may be empty, and `repository_owner(".")` returns the owner the command line uses when `--organization` has no name.
 
 ## The report
 
